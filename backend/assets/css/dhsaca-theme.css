@@ -1,0 +1,56 @@
+/* DHSACA backend theme: aligned with the shared React design system spacing, type and color language. */
+:root { --dhsaca-navy:#171717; --dhsaca-deep:#080808; --dhsaca-gold:#c5a86f; --dhsaca-green:#237d5a; --dhsaca-line:#e7e7e7; --dhsaca-muted:#686868; }
+body { color:#202020; font-family:'Space Grotesk',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:#f7f7f7 !important; }
+h1,h2,h3,h4,h5,h6 { font-family:'Space Grotesk',Inter,sans-serif; letter-spacing:-.025em; }
+.dhsaca-nav { min-height:68px; padding:.55rem 0; border-bottom:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.97) !important; box-shadow:0 7px 24px rgba(0,0,0,.10); }
+.dhsaca-nav .navbar-brand { gap:.6rem; }
+.dhsaca-nav .brand-mark { width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:var(--dhsaca-navy); overflow:hidden; }
+.dhsaca-nav .brand-mark img { width:100%; height:100%; object-fit:contain; }
+.dhsaca-nav .brand-title { font-family:'Space Grotesk',sans-serif; font-size:1rem; font-weight:800; letter-spacing:.04em; }
+.dhsaca-nav .brand-sub { color:rgba(255,255,255,.66); font-size:.64rem; letter-spacing:.01em; }
+.dhsaca-nav .nav-link { padding:.55rem .72rem; border-radius:7px; color:rgba(255,255,255,.82); font-size:.83rem; font-weight:700; }
+.dhsaca-nav .nav-link:hover,.dhsaca-nav .nav-link.active { background:rgba(255,255,255,.10); color:#fff; }
+.dhsaca-nav .btn-warning,.btn-warning { border-color:var(--dhsaca-gold); background:var(--dhsaca-gold); color:#202020; font-weight:800; }
+.dhsaca-nav .btn-warning:hover,.btn-warning:hover { border-color:#d5bd8a; background:#d5bd8a; color:#202020; }
+.btn,.form-control,.form-select,.input-group-text { border-radius:7px; }
+.btn { min-height:38px; padding:.55rem .9rem; font-size:.82rem; font-weight:700; transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.btn:focus,.form-control:focus,.form-select:focus { box-shadow:0 0 0 3px rgba(0,0,0,.09) !important; border-color:#666666 !important; }
+.btn-primary,.btn-primary-gov { border-color:var(--dhsaca-navy) !important; background:var(--dhsaca-navy) !important; color:#fff !important; }
+.btn-primary:hover,.btn-primary-gov:hover { border-color:#4a4a4a !important; background:#4a4a4a !important; }
+.btn-success { border-color:var(--dhsaca-green) !important; background:var(--dhsaca-green) !important; }
+.btn-outline-primary { color:var(--dhsaca-navy) !important; border-color:#d0d0d0 !important; }
+.btn-outline-primary:hover { color:var(--dhsaca-navy) !important; background:#f1f1f1 !important; }
+.card,.stat-card,.ann-card,.camp-card-lg,.form-card,.portal-content-card,.empty-state { border:1px solid var(--dhsaca-line) !important; border-radius:13px !important; box-shadow:0 7px 26px rgba(0,0,0,.045) !important; }
+.card-header,.card-footer { border-color:var(--dhsaca-line) !important; background:#fafafa !important; }
+.form-control,.form-select { min-height:42px; border-color:#dddddd; padding:.57rem .8rem; color:#202020; font-size:.88rem; }
+textarea.form-control { min-height:110px; }
+.form-label { color:#444444; font-size:.78rem; font-weight:800; }
+.table { --bs-table-color:#3d3d3d; --bs-table-border-color:#e8e8e8; font-size:.84rem; }
+.table thead th { color:#666666; background:#f3f3f3; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+.alert { border:1px solid var(--dhsaca-line); border-radius:10px; font-size:.84rem; }
+.badge { border-radius:5px; font-weight:700; }
+.dropdown-menu { border:1px solid var(--dhsaca-line); border-radius:11px; box-shadow:0 15px 35px rgba(0,0,0,.13); }
+.dropdown-item { font-size:.84rem; }
+.page-link { color:var(--dhsaca-navy); border-color:var(--dhsaca-line); }
+.page-item.active .page-link { background:var(--dhsaca-navy); border-color:var(--dhsaca-navy); }
+.bg-light { background:#f7f7f7 !important; }
+.text-success { color:var(--dhsaca-green) !important; }
+.portal-page-header { padding:2.7rem 0 2.9rem; color:#fff; background:linear-gradient(118deg,#080808,#171717 68%,#404040); }
+.portal-page-header h1 { max-width:850px; margin:.45rem 0 .7rem; color:#fff; font-size:clamp(1.8rem,4vw,2.7rem); font-weight:800; }
+.portal-page-header p { margin:0; color:rgba(255,255,255,.68); font-size:.82rem; }
+.portal-eyebrow { color:#e5d4ae; font-size:.68rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.portal-back-link { display:inline-flex; margin-bottom:1.3rem; color:#e5d4ae; font-size:.76rem; font-weight:700; text-decoration:none; }
+.portal-content-card { padding:clamp(1.25rem,3vw,2.25rem); background:#fff; }
+.portal-announcement-body { color:#444444; font-size:.96rem; line-height:1.9; white-space:normal; }
+.site-footer,.dhsaca-footer { background:#050505 !important; }
+footer { color:#fff; }
+footer a { color:rgba(255,255,255,.72); }
+footer a:hover { color:#e5d4ae; }
+/* Bring the retained portal home hero into the same DHSACA palette. */
+.hero-section { background-image: linear-gradient(128deg,rgba(0,0,0,.94),rgba(18,18,18,.86) 58%,rgba(42,42,42,.76)),url('/backend/assets/img/gallery/dadar.jpg') !important; background-attachment:scroll !important; }
+.hero-section .btn-warning { color:#202020 !important; }
+/* Scroll-reveal is progressively enhanced by dhsaca-motion.js; without JS content stays visible. */
+.dhsaca-reveal { opacity:0; transform:translate3d(0,22px,0); transition:opacity .58s cubic-bezier(.22,1,.36,1),transform .58s cubic-bezier(.22,1,.36,1); }
+.dhsaca-reveal.is-visible { opacity:1; transform:translate3d(0,0,0); }
+@media (prefers-reduced-motion:reduce) { .dhsaca-reveal { opacity:1; transform:none; transition:none; } }
+@media (max-width:767.98px) { .dhsaca-nav .navbar-collapse { padding:.55rem 0 .85rem; } .dhsaca-nav .navbar-nav { align-items:stretch !important; } .dhsaca-nav .nav-link { padding:.7rem .8rem; } .portal-page-header { padding:2rem 0 2.2rem; } }
