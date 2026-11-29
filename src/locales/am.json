@@ -448,5 +448,6 @@
     "auth.login_here": "እዚህ ይግቡ",
     "auth.create_account_btn": "መለያ ይፍጠሩ",
     "auth.create_account_link": "መለያ ይፍጠሩ",
-    "auth.login_action": "ግባ"
+    "auth.login_action": "ግባ",
+    "nav.donate": "አሁን ይለግሱ"
 }

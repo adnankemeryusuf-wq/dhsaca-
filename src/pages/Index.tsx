@@ -47,9 +47,11 @@ const Home = () => {
         </div><div className="hero-bottomline" />
       </section>
 
+      {overview?.available && (
       <section className="impact-strip" aria-label={t("home.reach")}><div className="container impact-grid">
         {stats.map((stat, index) => { const Icon = stat.icon; const display = typeof stat.value === "number" ? stat.value.toLocaleString() : "—"; return <Reveal key={stat.label} delay={index * .07} className="impact-item"><Icon size={20} /><div><strong>{display}</strong><span>{stat.label}</span></div></Reveal>; })}
       </div><div className="container"><p className="impact-source-note">{t("home.database_figures")}</p></div></section>
+      )}
 
       <section className="section section-purpose"><div className="container report-intro-grid">
         <Reveal direction="left"><span className="eyebrow">{t("home.commitment")}</span><h2>{t("home.report_title")}</h2><p>{t("home.report_text")}</p><Link to="/about" className="text-link">{t("home.discover")} <ArrowUpRight size={17}/></Link></Reveal>

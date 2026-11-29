@@ -448,5 +448,6 @@
     "auth.login_here": "Login here",
     "auth.create_account_btn": "Create account",
     "auth.create_account_link": "Create an account",
-    "auth.login_action": "Login"
+    "auth.login_action": "Login",
+    "nav.donate": "Donate now"
 }

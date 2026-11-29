@@ -79,7 +79,7 @@ const Navbar = () => {
         <div className="nav-actions">
           {languageControl}
           <Link className="nav-login" to="/login">{t("nav.member_login", "Member login")}</Link>
-          <Link className="button button-primary nav-join" to="/donate" aria-label="Donate to DHSACA">DONATE NOW <ArrowUpRight size={16} /></Link>
+          <Link className="button button-primary nav-join" to="/donate" aria-label={t("nav.donate", "Donate now")}>{t("nav.donate", "Donate now")} <ArrowUpRight size={16} /></Link>
         </div>
 
         <button type="button" className="mobile-menu-toggle" onClick={() => setIsMenuOpen((open) => !open)} aria-label={isMenuOpen ? "Close menu" : t("nav.open_menu", "Open main navigation")} aria-expanded={isMenuOpen}>
@@ -96,7 +96,7 @@ const Navbar = () => {
           <NavLink to="/membership" className="mobile-nav-link">{t("about.join_network", "Join the network")}</NavLink>
           <NavLink to="/login" className="mobile-nav-link">{t("nav.member_login", "Member login")} ↗</NavLink>
           <div className="mobile-language-row">{languageControl}</div>
-          <Link to="/donate" className="button button-primary mobile-join">DONATE NOW <ArrowUpRight size={16} /></Link>
+          <Link to="/donate" className="button button-primary mobile-join">{t("nav.donate", "Donate now")} <ArrowUpRight size={16} /></Link>
         </motion.nav>}
       </AnimatePresence>
     </motion.header>
