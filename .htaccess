@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# Keep the PHP application isolated under /backend; its own .htaccess handles routing.
+RewriteRule ^backend(?:/|$) - [L]
+
+# Serve real build assets and files directly.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Client-side React routes.
+RewriteRule ^ index.html [L]
