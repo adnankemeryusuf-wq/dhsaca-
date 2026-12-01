@@ -26,6 +26,7 @@ const Home = () => {
 
   return (
     <PageLayout>
+      <div className="home-pro">
       <section className="home-hero">
         <div className="hero-backdrop" /><div className="hero-grid-pattern" />
         <div className="container hero-content">
@@ -46,6 +47,10 @@ const Home = () => {
           </motion.div>
         </div><div className="hero-bottomline" />
       </section>
+
+      <section className="hp-quick" aria-label={t("home.engagement_title")}><div className="container hp-quick-grid">
+        {engagements.map((item, index) => { const Icon = item.icon; return <Reveal key={item.title} delay={index * .08} className="hp-quick-item"><Link to={item.to}><span className="hp-quick-icon"><Icon size={22} /></span><span className="hp-quick-text"><strong>{item.title}</strong><small>{item.action}</small></span><ArrowUpRight size={18} className="hp-quick-arrow" /></Link></Reveal>; })}
+      </div></section>
 
       {overview?.available && (
       <section className="impact-strip" aria-label={t("home.reach")}><div className="container impact-grid">
@@ -114,17 +119,18 @@ const Home = () => {
         <div className="updates-grid">{overview?.announcements?.length ? overview.announcements.slice(0, 3).map((item, index) => <Reveal key={item.id} delay={index * .08} className="update-card"><span className="update-date">{item.published_at ? new Date(item.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""}</span><h3>{item.title}</h3><p>{item.body}</p><Link to="/news">{t("home.read_updates")} <ArrowRight size={15}/></Link></Reveal>) : <Reveal className="empty-updates"><Megaphone size={22}/><div><strong>{t("home.empty_announcements")}</strong><span>{t("home.updates_text")}</span></div><Link to="/news">{t("home.read_updates")} <ArrowRight size={16}/></Link></Reveal>}</div>
       </div></section>
 
-      <section className="section section-story"><div className="container story-grid">
+      <section className="section section-story section-story-alt"><div className="container story-grid">
         <Reveal className="story-image-wrap" direction="left"><div className="story-image"><img src="/dhsaca-gallery/com2.jpg" alt="Books and learning materials for students" /></div></Reveal>
         <Reveal className="story-copy" direction="right"><span className="eyebrow">{t("home.watch_intro")}</span><h2>{t("home.video_title")}</h2><p>{t("home.video_text")}</p><a className="text-link" href="https://www.facebook.com/61584643130862/videos/2023320154900352/" target="_blank" rel="noreferrer">{t("home.watch_video_aria")} <PlayCircle size={17}/></a></Reveal>
       </div></section>
 
       <section className="section home-faq" id="faq"><div className="container home-faq-wrap">
-        <SectionHeading eyebrow="DHSACA" title={t("home.faq_title")} />
-        {[1, 2, 3, 4, 5].map((n) => <details key={n} className="home-faq-item"><summary>{t(`home.faq_${n}_q`)}</summary><p>{t(`home.faq_${n}_a`)}</p>{n === 5 && <p><Link to="/contact" className="button button-outline-dark">{t("nav.contact")}</Link></p>}</details>)}
+        <SectionHeading eyebrow="DHSACA" title={t("home.faq_title")} align="left" />
+        <div className="home-faq-list">{[1, 2, 3, 4, 5].map((n) => <details key={n} className="home-faq-item"><summary>{t(`home.faq_${n}_q`)}</summary><p>{t(`home.faq_${n}_a`)}</p>{n === 5 && <p><Link to="/contact" className="button button-outline-dark">{t("nav.contact")}</Link></p>}</details>)}</div>
       </div></section>
 
       <section className="closing-cta"><div className="container closing-cta-inner"><Reveal><span className="eyebrow">{t("home.final_eyebrow")}</span><h2>{t("home.final_title")}</h2><p>{t("home.final_text")}</p></Reveal><Reveal delay={.12} className="closing-actions"><Link to="/membership" className="button button-gold">{t("home.join_dhsaca")} <ArrowUpRight size={17}/></Link><Link to="/donate" className="button button-outline-light">{t("home.support_association")} <HeartHandshake size={17}/></Link></Reveal></div></section>
+      </div>
     </PageLayout>
   );
 };
