@@ -28,3 +28,4 @@ dist-ssr
 !backend/.env.example
 backend/.env
 backend/storage/logs/*
+config/database.local.php
