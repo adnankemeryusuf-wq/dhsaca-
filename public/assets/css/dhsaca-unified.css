@@ -1,0 +1,510 @@
+/* ==========================================================================
+   DHSACA unified design layer - loaded LAST in includes/layout/header.php.
+   Presentation only: header, hero slider, cards, images, typography,
+   sections, dashboard cards/tables and responsive rules share one set of tokens.
+   ========================================================================== */
+:root {
+    /* DHSACA Professional Corporate Theme: Navy #142B4A, Teal #087E8B, Gold #D6A84B, White #F4F7FA */
+    --u-ink: #142B4A;
+    --u-dark: #142B4A;
+    --u-dark-deep: #0D1F38;
+    --u-gold: #D6A84B;
+    --u-gold-light: #F0DDB0;
+    --u-green: #087E8B;
+    --u-muted: #55667A;
+    --u-border: #DAE3ED;
+    --u-paper: #F4F7FA;
+    --u-navy: #142B4A;
+    --u-navy-deep: #0D1F38;
+    --u-accent: #D6A84B;
+    --u-radius: 16px;
+    --u-radius-sm: 8px;
+    --u-shadow: 0 7px 26px rgba(0, 0, 0, .05);
+    --u-shadow-hover: 0 16px 45px rgba(0, 0, 0, .10);
+    --u-gap: clamp(16px, 2.2vw, 26px);
+    --u-section: clamp(52px, 7vw, 96px);
+    --u-font: 'Space Grotesk', 'Noto Sans Ethiopic', 'Inter', Arial, sans-serif;
+    --u-font-head: 'Space Grotesk', 'Noto Sans Ethiopic', 'Inter', Arial, sans-serif;
+}
+
+/* ---------- Typography ---------- */
+html body:not(.is-app) main { font-family: var(--u-font); }
+html body:not(.is-app) main p { font-size: 1rem; line-height: 1.7; }
+html body:not(.is-app) main :is(h1, h2, h3, h4) { font-family: var(--u-font-head); line-height: 1.25; }
+html body:not(.is-app) main :is(h1, h2, h3, h4) { color: var(--u-dark-deep); letter-spacing: -.03em; }
+html body:not(.is-app) main :not(.hero--photo) > h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; }
+html body:not(.is-app) main h2 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+html body:not(.is-app) main h3 { font-size: 1.15rem; font-weight: 800; }
+html body:not(.is-app) main :is(.eyebrow-line, .hero-eyebrow) { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+html body:not(.is-app) main .eyebrow-line { color: var(--u-green); }
+html body:not(.is-app) main .hero-eyebrow { color: var(--u-gold-light); }
+html body:not(.is-app) main p { color: var(--u-muted); }
+html body:not(.is-app) main .section-heading { text-align: center; margin-bottom: clamp(20px, 3vw, 32px); }
+
+/* ---------- Header: same logo, link, button size and spacing ---------- */
+html body .site-header .brand-mark img { height: 44px; width: auto; }
+html body .site-header .nav-links { gap: clamp(10px, 1.6vw, 22px); }
+html body .site-header .nav-links a { font-family: var(--u-font); font-weight: 600; font-size: .95rem; }
+html body .site-header .nav-actions { gap: 10px; }
+html body .site-header :is(.nav-actions .btn, .donate-pill) {
+    min-height: 42px; padding: 0 18px; font-family: var(--u-font); font-weight: 600; font-size: .9rem;
+    border-radius: var(--u-radius-sm); white-space: nowrap; align-items: center; justify-content: center;
+}
+
+/* ---------- Buttons and strips: reference palette (public pages) ---------- */
+html body:not(.is-app) :is(.btn-primary, .button--primary, .btn.btn-primary) { background: var(--u-dark) !important; border-color: var(--u-dark) !important; color: #fff !important; }
+html body:not(.is-app) :is(.btn-primary, .button--primary, .btn.btn-primary):hover { background: #1E3D66 !important; border-color: #1E3D66 !important; }
+html body:not(.is-app) .btn-outline { background: transparent !important; color: var(--u-dark) !important; border: 1px solid #C5D2E0 !important; }
+html body:not(.is-app) .btn-outline:hover { border-color: var(--u-dark) !important; background: #EAF0F6 !important; }
+html body:not(.is-app) :is(.donate-pill, .btn-hero-ghost) { background: var(--u-gold) !important; border-color: var(--u-gold) !important; color: #142B4A !important; }
+html body:not(.is-app) :is(.donate-pill, .btn-hero-ghost):hover { background: #E3BC68 !important; border-color: #E3BC68 !important; }
+html body:not(.is-app) .btn-hero-outline { background: rgba(255, 255, 255, .04) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .45) !important; }
+html body:not(.is-app) .btn-hero-outline:hover { border-color: #fff !important; background: rgba(255, 255, 255, .12) !important; }
+html body:not(.is-app) main .btn { min-height: 48px; border-radius: var(--u-radius-sm); font-weight: 700; }
+html body:not(.is-app) a:focus-visible, html body:not(.is-app) button:focus-visible { outline: 3px solid rgba(214, 168, 75, .6); outline-offset: 3px; }
+html body.is-home main .stats { background: var(--u-dark) !important; }
+html body.is-home main .stats .stat strong { color: var(--u-gold) !important; font-weight: 800; }
+html body.is-home main .stats .stat span { color: rgba(255, 255, 255, .75) !important; }
+html body:not(.is-app) main .pillar-icon, html body:not(.is-app) main .mv-icon { color: #087E8B; }
+html body:not(.is-app) .topbar, html body:not(.is-app) .site-footer { background: var(--u-dark) !important; }
+
+/* ---------- Sections: one vertical rhythm ---------- */
+html body:not(.is-app) main .section { padding-top: var(--u-section) !important; padding-bottom: var(--u-section) !important; }
+
+/* ---------- Cards: same radius, border, shadow, padding, equal height ---------- */
+html body:not(.is-app) main :is(.cards, .project-grid, .school-cards) { gap: var(--u-gap); align-items: stretch; }
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card, .leader) {
+    border-radius: var(--u-radius) !important; border: 1px solid var(--u-border); background: #fff;
+    box-shadow: var(--u-shadow); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease;
+}
+html body:not(.is-app) main :is(.card, .project-card) { display: flex; flex-direction: column; height: 100%; }
+html body:not(.is-app) main :is(.card, .project-card, .school-card):hover { transform: translateY(-3px); box-shadow: var(--u-shadow-hover); }
+html body:not(.is-app) main .card-body { padding: clamp(16px, 2vw, 22px); flex: 1 1 auto; }
+
+/* ---------- Images: one aspect ratio per image type ---------- */
+html body:not(.is-app) main :is(.card, .project-card) > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+html body:not(.is-app) main :is(.about-image, .ict-figure) img {
+    width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--u-radius);
+}
+html body:not(.is-app) main .deder-city img { object-position: center 30%; }
+html body:not(.is-app) main .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--u-gap); }
+html body:not(.is-app) main .gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--u-radius); }
+html body main img { max-width: 100%; }
+
+/* ---------- Hero: automatic image slider + text overlay + animation ---------- */
+html body.is-home main section.hero.hero--photo {
+    position: relative; overflow: hidden; display: flex; align-items: flex-end;
+    min-height: clamp(460px, 66vh, 680px) !important; padding: 40px 0 44px !important;
+    background: var(--u-dark) !important; background-image: none !important;
+}
+.hero-slider { position: absolute; inset: 0; z-index: 0; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hero-slide.is-active img { animation: dhsacaHeroZoom 9s ease-out both; }
+.hero-slider::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(20, 43, 74, 0) 45%, rgba(13, 31, 56, .62) 100%);
+}
+html body.is-home main section.hero.hero--photo > .container { position: relative; z-index: 2; width: 100%; }
+html body.is-home main .hero--photo .hero-copy { animation: dhsacaHeroUp .9s .15s ease both; }
+.hero-dots { position: absolute; z-index: 3; right: clamp(14px, 3vw, 32px); bottom: 14px; display: flex; gap: 8px; }
+.hero-dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .55); cursor: pointer; transition: width .3s ease, background .3s ease; }
+.hero-dot.is-active { width: 26px; background: var(--u-gold); }
+@keyframes dhsacaHeroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes dhsacaHeroUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Dashboard: same card and table styling for all roles ---------- */
+.dash :is(.dash-stat, .dash-panel, .dash-action, .dash-agenda__card) {
+    background: #fff; border: 1px solid var(--u-border); border-radius: var(--u-radius); box-shadow: var(--u-shadow);
+}
+.dash :is(.dash-stats, .dash-panels, .dash-actions, .dash-charts) { gap: var(--u-gap); }
+.dash .dash-table-wrap { background: #fff; border: 1px solid var(--u-border); border-radius: var(--u-radius); overflow-x: auto; }
+.dash .dash-table { width: 100%; border-collapse: collapse; }
+.dash .dash-table th {
+    background: #E8EEF5; color: var(--u-dark-deep); font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; text-align: left; padding: 12px 14px; white-space: nowrap;
+}
+.dash .dash-table td { padding: 12px 14px; border-top: 1px solid var(--u-border); font-size: .92rem; }
+.dash .dash-table tbody tr:nth-child(even) { background: #F8FAFC; }
+.dash .dash-table tbody tr:hover { background: #EDF5F6; }
+
+/* ---------- Responsive: desktop > tablet > mobile ---------- */
+@media (max-width: 1024px) {
+    html body:not(.is-app) main :is(.cards--3, .project-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    html body.is-home main section.hero.hero--photo {
+        display: block !important; min-height: 0 !important;
+        padding: calc(52vw + 18px) 0 34px !important;
+        background: var(--u-dark) !important; background-image: none !important;
+    }
+    .hero-slider { inset: 0 0 auto 0; height: 52vw; } /* banner ratio 1280 x 490 */
+    .hero-slider::after { display: none; }
+    .hero-dots { bottom: auto; top: calc(52vw - 22px); right: 12px; }
+}
+@media (max-width: 640px) {
+    html body:not(.is-app) main :is(.cards, .cards--2, .cards--3, .project-grid) { grid-template-columns: minmax(0, 1fr); }
+    html body .site-header .brand-mark img { height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide, .hero-slide.is-active img, html body.is-home main .hero--photo .hero-copy { animation: none !important; transition: none !important; }
+    html body:not(.is-app) main :is(.card, .project-card, .school-card):hover { transform: none; }
+}
+
+/* ==========================================================================
+   Top bar: only Facebook + TikTok icons (set in header.php); no divider line
+   ========================================================================== */
+html body .site-header .topbar-divider, html body .topbar .topbar-divider { display: none !important; }
+html body:not(.is-app) .topbar { background: var(--u-dark) !important; }
+html body .topbar .social--top { gap: 8px; }
+html body .topbar .social--top a { width: 30px; height: 30px; }
+html body .site-header .nav-links a:hover, html body .site-header .nav-links a.active, html body .site-header .nav-links a.is-active { color: var(--u-green) !important; }
+
+/* ==========================================================================
+   Sections and headings in the corporate theme
+   ========================================================================== */
+html body:not(.is-app) main .section--alt { background: var(--u-paper) !important; }
+html body:not(.is-app) main .section-heading > span {
+    display: inline-block; margin-bottom: 10px; color: var(--u-green); font-size: .74rem; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase;
+}
+html body:not(.is-app) main .section-heading h2::after {
+    content: ""; display: block; width: 56px; height: 3px; margin: 14px auto 0; border-radius: 3px; background: var(--u-gold);
+}
+
+/* ==========================================================================
+   FAQ: neat accordion cards
+   ========================================================================== */
+html body:not(.is-app) main #faq { background: var(--u-paper); }
+html body:not(.is-app) main #faq .faq-wrap { max-width: 860px; margin-inline: auto; }
+html body:not(.is-app) main .faq-item {
+    background: #fff; border: 1px solid var(--u-border); border-left: 4px solid var(--u-gold);
+    border-radius: var(--u-radius); box-shadow: var(--u-shadow); margin: 0 0 14px; overflow: hidden;
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+html body:not(.is-app) main .faq-item[open] { border-left-color: var(--u-green); box-shadow: var(--u-shadow-hover); }
+html body:not(.is-app) main .faq-item summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 22px; color: var(--u-dark); font-size: 1.02rem; font-weight: 700; line-height: 1.4;
+}
+html body:not(.is-app) main .faq-item summary::-webkit-details-marker { display: none; }
+html body:not(.is-app) main .faq-item summary::marker { content: ""; }
+html body:not(.is-app) main .faq-item summary::after {
+    content: "+" !important; flex: 0 0 auto; width: 32px; height: 32px; display: grid !important; place-items: center;
+    border-radius: 50%; background: var(--u-paper); color: var(--u-green); font-size: 1.3rem; font-weight: 700; line-height: 1;
+    transition: background .2s ease, color .2s ease; position: static !important; transform: none !important;
+}
+html body:not(.is-app) main .faq-item[open] summary::after { content: "\2212" !important; background: var(--u-green); color: #fff; }
+html body:not(.is-app) main .faq-item > p { margin: 0; padding: 0 22px 20px; }
+html body:not(.is-app) main .faq-item > p + p { padding-top: 0; }
+
+/* ==========================================================================
+   Footer: four aligned columns, gold headings, tidy copyright line
+   ========================================================================== */
+html body:not(.is-app) .site-footer {
+    background: var(--u-dark) !important; color: rgba(255, 255, 255, .78);
+    padding: clamp(40px, 5vw, 64px) 0 0; border-top: 4px solid var(--u-gold);
+}
+html body .site-footer .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.25fr; gap: clamp(24px, 3.5vw, 48px); align-items: start;
+}
+html body .site-footer h3 {
+    position: relative; margin: 0 0 18px; padding-bottom: 12px; color: #fff; font-size: .8rem; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase;
+}
+html body .site-footer h3::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; background: var(--u-gold); }
+html body .site-footer .footer-grid > div > a { display: block; padding: 5px 0; color: rgba(255, 255, 255, .8); font-size: .95rem; text-decoration: none; transition: color .2s ease, transform .2s ease; }
+html body .site-footer .footer-grid > div > a:hover { color: var(--u-gold); transform: translateX(3px); }
+html body .site-footer .footer-brand__link { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+html body .site-footer .footer-tagline { max-width: 330px; margin: 14px 0 18px; color: rgba(255, 255, 255, .72); line-height: 1.7; }
+html body .site-footer .footer-location { margin: 8px 0 0; color: rgba(255, 255, 255, .8); line-height: 1.6; }
+html body .site-footer .social--footer { display: flex; gap: 8px; flex-wrap: wrap; }
+html body .site-footer .copyright {
+    margin-top: clamp(28px, 4vw, 44px); padding: 18px 0 22px; border-top: 1px solid rgba(255, 255, 255, .16);
+    text-align: center; font-size: .85rem; color: rgba(255, 255, 255, .62);
+}
+@media (max-width: 900px) { html body .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+    html body .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+    html body:not(.is-app) main .faq-item summary { padding: 15px 16px; font-size: .98rem; }
+    html body:not(.is-app) main .faq-item > p { padding: 0 16px 16px; }
+}
+
+/* ==========================================================================
+   Eye-catching, bright UI: pill buttons, hero label, icons, checklists
+   ========================================================================== */
+/* All public buttons: pill shape, bold, soft lift on hover */
+html body:not(.is-app) :is(.btn, .button, .donate-pill) {
+    border-radius: 999px !important; font-weight: 800 !important; letter-spacing: -.01em;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+html body:not(.is-app) :is(.btn, .button, .donate-pill):hover { transform: translateY(-2px); }
+html body:not(.is-app) :is(.btn, .button, .donate-pill):active { transform: translateY(0); }
+
+/* Navy buttons */
+html body:not(.is-app) :is(.btn-primary, .button--primary, .btn.btn-primary) {
+    background: linear-gradient(180deg, #1E3D66 0%, #142B4A 100%) !important; border: 0 !important; color: #fff !important;
+    box-shadow: 0 8px 20px rgba(20, 43, 74, .28) !important;
+}
+html body:not(.is-app) :is(.btn-primary, .button--primary):hover { box-shadow: 0 12px 26px rgba(20, 43, 74, .38) !important; }
+
+/* Outline buttons */
+html body:not(.is-app) .btn-outline { border: 2px solid #142B4A !important; color: #142B4A !important; background: transparent !important; }
+html body:not(.is-app) .btn-outline:hover { background: #142B4A !important; color: #fff !important; }
+
+/* Gold buttons: Donate, Become a Member (hero + header) */
+html body:not(.is-app) :is(.donate-pill, .btn-hero-ghost, .site-header .nav-actions .btn-primary) {
+    background: linear-gradient(180deg, #F4C96A 0%, #D6A84B 100%) !important; border: 0 !important; color: #142B4A !important;
+    box-shadow: 0 10px 24px rgba(214, 168, 75, .42) !important;
+}
+html body:not(.is-app) :is(.donate-pill, .btn-hero-ghost, .site-header .nav-actions .btn-primary):hover {
+    background: linear-gradient(180deg, #F8D57E 0%, #E0B35A 100%) !important; box-shadow: 0 14px 30px rgba(214, 168, 75, .58) !important; color: #142B4A !important;
+}
+html body:not(.is-app) .donate-pill svg { fill: currentColor; }
+
+/* Hero: big buttons, bold clear text, gold label pill */
+html body.is-home main .hero--photo .hero-buttons { gap: 14px; }
+html body.is-home main .hero--photo .hero-buttons .btn { min-height: 56px; padding: 0 30px; font-size: 1.05rem; }
+html body:not(.is-app) main .btn-hero-outline { border: 2px solid rgba(255, 255, 255, .9) !important; background: rgba(255, 255, 255, .08) !important; color: #fff !important; }
+html body:not(.is-app) main .btn-hero-outline:hover { background: #fff !important; color: #142B4A !important; }
+html body.is-home main .hero--photo h1 { font-weight: 800 !important; text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
+html body.is-home main .hero--photo .hero-copy > p:not(.hero-login) { color: #fff; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+html body.is-home main .hero--photo .hero-eyebrow {
+    display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 999px; margin-bottom: 14px;
+    background: linear-gradient(180deg, #F4C96A, #D6A84B); color: #142B4A; font-weight: 800; letter-spacing: .08em;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25); text-shadow: none;
+}
+
+/* Association name in bold (header brand, footer brand, hero title) */
+html body .site-header :is(.brand-line1, .brand-line2, .brand-line2 span) { font-weight: 800; }
+html body .site-footer .footer-brand__name strong { font-weight: 800; }
+
+/* Icon circles */
+html body:not(.is-app) main :is(.pillar-icon, .mv-icon) {
+    display: inline-grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%;
+    background: linear-gradient(135deg, #087E8B, #0BA3B2); box-shadow: 0 8px 18px rgba(8, 126, 139, .32);
+}
+html body:not(.is-app) main :is(.pillar-icon, .mv-icon) svg { width: 26px; height: 26px; fill: #fff; }
+html body:not(.is-app) main .join-num {
+    display: inline-grid; place-items: center; border-radius: 50%; font-weight: 800; color: #142B4A;
+    background: linear-gradient(135deg, #D6A84B, #F4C96A); box-shadow: 0 6px 14px rgba(214, 168, 75, .4);
+}
+
+/* Check lists: round teal tick like the Academy design */
+html body:not(.is-app) main .check-list { list-style: none; padding-left: 0; }
+html body:not(.is-app) main .check-list li { position: relative; padding-left: 44px !important; margin: 12px 0; color: #142B4A; font-weight: 600; }
+html body:not(.is-app) main .check-list li::before {
+    content: "\2713" !important; position: absolute !important; left: 0; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
+    background: #087E8B !important; color: #fff !important; font-size: .95rem; font-weight: 800; box-shadow: 0 4px 10px rgba(8, 126, 139, .3);
+}
+
+/* Links and card hover: clearer, livelier */
+html body:not(.is-app) main .text-link { color: #087E8B; font-weight: 800; }
+html body:not(.is-app) main .text-link:hover { color: #142B4A; }
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card):hover { border-color: #087E8B; }
+html body.is-home main .stats .stat strong { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+
+/* ==========================================================================
+   FINAL: every button gold; cards hover teal; everything aligned on one line
+   ========================================================================== */
+/* 1. All public buttons are gold */
+html body:not(.is-app) :is(.btn, .button, .btn-primary, .btn-outline, .btn-hero-ghost, .btn-hero-outline, .button--primary, .donate-pill,
+    .site-header .nav-actions .btn-primary, .site-header .nav-actions .btn-outline) {
+    background: linear-gradient(180deg, #F4C96A 0%, #D6A84B 100%) !important; border: 0 !important; color: #142B4A !important;
+    box-shadow: 0 10px 24px rgba(214, 168, 75, .42) !important;
+}
+html body:not(.is-app) :is(.btn, .button, .btn-primary, .btn-outline, .btn-hero-ghost, .btn-hero-outline, .button--primary, .donate-pill,
+    .site-header .nav-actions .btn-primary, .site-header .nav-actions .btn-outline):hover {
+    background: linear-gradient(180deg, #F8D57E 0%, #E0B35A 100%) !important; color: #142B4A !important;
+    box-shadow: 0 14px 30px rgba(214, 168, 75, .58) !important;
+}
+
+/* 2. Card hover: teal */
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card, .pillar, .leader, .faq-item):hover {
+    border-color: #087E8B !important; box-shadow: 0 16px 40px rgba(8, 126, 139, .22) !important;
+}
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card, .pillar):hover :is(h3, h4) { color: #087E8B; }
+
+/* 3. Cards, images and grids: same size, same line, no up/down differences */
+html body:not(.is-app) main :is(.cards, .project-grid, .school-cards, .pillars-grid, .involved-grid, .leaders, .mv-stack, .stats-grid) {
+    display: grid; align-items: stretch; gap: var(--u-gap);
+}
+html body:not(.is-app) main :is(.cards, .project-grid, .school-cards, .pillars-grid, .involved-grid) { grid-auto-rows: 1fr; }
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card, .pillar, .leader) { height: 100%; box-sizing: border-box; }
+html body:not(.is-app) main .card-body { display: flex; flex-direction: column; }
+html body:not(.is-app) main .card-body > :is(.text-link, .btn, .section-action) { margin-top: auto; align-self: flex-start; }
+html body:not(.is-app) main :is(.card, .project-card) > img,
+html body:not(.is-app) main :is(.card, .project-card) picture img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+html body:not(.is-app) main :is(.card, .project-card, .school-card, .mv-card, .pillar) :is(h3, h4) { margin-top: 0; }
+
+/* 4. FAQ: every question the same width and height, text aligned the same */
+html body:not(.is-app) main #faq .faq-wrap { display: block; max-width: 860px; }
+html body:not(.is-app) main .faq-item { width: 100%; box-sizing: border-box; }
+html body:not(.is-app) main .faq-item summary { min-height: 68px; box-sizing: border-box; text-align: left; }
+html body:not(.is-app) main .faq-item > p { text-align: left; line-height: 1.7; }
+
+/* 5. Footer: four columns start on the same line, same heading height, same link rhythm */
+html body .site-footer .footer-grid { align-items: start; grid-auto-rows: auto; }
+html body .site-footer .footer-grid > div { min-width: 0; padding-top: 0; margin-top: 0; }
+html body .site-footer h3 { min-height: 2.4em; display: flex; align-items: flex-start; line-height: 1.3; box-sizing: border-box; }
+html body .site-footer .footer-grid > div > :is(a, p) { display: block; margin: 0; padding: 6px 0; font-size: .95rem; line-height: 1.5; }
+html body .site-footer .footer-brand { display: block; }
+html body .site-footer .footer-brand .footer-brand__link { min-height: 2.4em; margin-bottom: 18px; align-items: center; }
+html body .site-footer .footer-tagline { margin: 0 0 16px; }
+html body .site-footer .copyright { width: 100%; box-sizing: border-box; }
+
+/* ==========================================================================
+   Premium / HD: bright sharp hero images, crisp rendering, large-screen scaling
+   ========================================================================== */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+.hero-slide img { filter: brightness(1.06) saturate(1.1) contrast(1.04); -webkit-backface-visibility: hidden; backface-visibility: hidden; image-rendering: auto; }
+html body:not(.is-app) main img { -webkit-backface-visibility: hidden; }
+html body .site-header { box-shadow: 0 6px 24px rgba(20, 43, 74, .10); }
+
+/* Tablet */
+@media (min-width: 761px) and (max-width: 1024px) {
+    html body.is-home main section.hero.hero--photo { min-height: clamp(420px, 56vh, 560px) !important; }
+}
+/* Full HD and larger monitors */
+@media (min-width: 1600px) {
+    html body .container { max-width: 1360px; }
+    html body.is-home main section.hero.hero--photo { min-height: clamp(560px, 70vh, 760px) !important; }
+}
+/* 2K / 4K screens: scale type and layout up so nothing looks small */
+@media (min-width: 2200px) {
+    html { font-size: 18px; }
+    html body .container { max-width: 1680px; }
+    html body.is-home main section.hero.hero--photo { min-height: clamp(680px, 72vh, 920px) !important; }
+}
+/* 5K / 8K screens */
+@media (min-width: 3200px) {
+    html { font-size: 24px; }
+    html body .container { max-width: 2300px; }
+    html body.is-home main section.hero.hero--photo { min-height: clamp(900px, 74vh, 1400px) !important; }
+}
+
+/* ==========================================================================
+   ONE DESIGN EVERYWHERE: public pages, login/register, member + admin areas
+   Same fonts, headings, buttons, cards, tables, forms, alerts, badges.
+   ========================================================================== */
+html body { font-family: var(--u-font); color: var(--u-dark); }
+html body.is-app { background: var(--u-paper); }
+html body.is-app :is(h1, h2, h3, h4) { font-family: var(--u-font-head); color: var(--u-dark); letter-spacing: -.02em; }
+html body.is-app h1 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; }
+html body.is-app h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 800; }
+html body.is-app h3 { font-size: 1.05rem; font-weight: 700; }
+html body.is-app .app-main { background: var(--u-paper); }
+
+/* Buttons: gold in the member/admin areas too (danger and disabled keep their own look) */
+html body.is-app.is-app.is-app :is(.btn, .button, .btn-primary, .btn-outline, .btn--primary, .btn-gold, .button--primary, .button--outline):not(.btn-off):not(.btn-danger):not(.btn--danger):not(.button--danger):not(:disabled) {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 20px;
+    border: 0 !important; border-radius: 999px !important; font-family: var(--u-font); font-weight: 800 !important; text-decoration: none;
+    background: linear-gradient(180deg, #F4C96A 0%, #D6A84B 100%) !important; color: #142B4A !important;
+    box-shadow: 0 8px 20px rgba(214, 168, 75, .38) !important; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+html body.is-app.is-app.is-app :is(.btn, .button, .btn-primary, .btn-outline, .btn--primary, .btn-gold, .button--primary, .button--outline):not(.btn-off):not(.btn-danger):not(.btn--danger):not(.button--danger):not(:disabled):hover {
+    background: linear-gradient(180deg, #F8D57E 0%, #E0B35A 100%) !important; box-shadow: 0 12px 26px rgba(214, 168, 75, .55) !important; transform: translateY(-2px);
+}
+html body :is(.btn, .button):disabled, html body :is(.btn, .button).btn-off { opacity: .55; cursor: not-allowed; box-shadow: none !important; transform: none !important; }
+
+/* Cards and panels */
+html body :is(.auth-card, .form-card, .admin-module-card, .admin-stat, .dash-panel, .dash-stat, .dash-action) {
+    background: #fff; border: 1px solid var(--u-border); border-radius: var(--u-radius); box-shadow: var(--u-shadow);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+html body :is(.admin-module-card, .admin-stat, .dash-stat, .dash-action):hover { border-color: #087E8B; box-shadow: 0 16px 40px rgba(8, 126, 139, .22); transform: translateY(-3px); }
+html body :is(.admin-module-grid, .admin-stat-grid, .dash-actions, .dash-stats, .dash-panels) { gap: var(--u-gap); align-items: stretch; }
+html body :is(.admin-module-card, .admin-stat, .dash-stat, .dash-action, .dash-panel) { height: 100%; box-sizing: border-box; }
+html body :is(.admin-module-icon, .dash-action__icon, .dash-agenda__icon) {
+    display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #fff;
+    background: linear-gradient(135deg, #087E8B, #0BA3B2); box-shadow: 0 6px 16px rgba(8, 126, 139, .3);
+}
+html body :is(.admin-module-icon, .dash-action__icon, .dash-agenda__icon) svg { width: 22px; height: 22px; fill: currentColor; }
+html body .dash-stat__value { color: var(--u-dark); font-weight: 800; }
+
+/* Tables: identical in every area */
+html body :is(.admin-table, .table, .audit-table, .dash-table) { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+html body :is(.admin-table, .table, .audit-table, .dash-table) th {
+    background: #E8EEF5; color: var(--u-dark); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    text-align: left; padding: 12px 14px; white-space: nowrap; border-bottom: 1px solid var(--u-border);
+}
+html body :is(.admin-table, .table, .audit-table, .dash-table) td { padding: 12px 14px; border-top: 1px solid var(--u-border); vertical-align: middle; }
+html body :is(.admin-table, .table, .audit-table, .dash-table) tbody tr:nth-child(even) { background: #F8FAFC; }
+html body :is(.admin-table, .table, .audit-table, .dash-table) tbody tr:hover { background: #EDF5F6; }
+html body .admin-table-wrap { background: #fff; border: 1px solid var(--u-border); border-radius: var(--u-radius); overflow-x: auto; box-shadow: var(--u-shadow); }
+@media (max-width: 760px) { html body :is(.table, .audit-table) { display: block; overflow-x: auto; } }
+
+/* Forms: same inputs, labels and focus colour everywhere */
+html body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="submit"]):not([type="button"]) {
+    box-sizing: border-box; min-height: 44px; padding: 10px 14px; border: 1.5px solid #C9D6E4; border-radius: 10px;
+    background: #fff; color: var(--u-dark); font: inherit; transition: border-color .2s ease, box-shadow .2s ease;
+}
+html body textarea { min-height: 110px; }
+html body :is(input, select, textarea):focus { outline: none; border-color: #087E8B; box-shadow: 0 0 0 4px rgba(8, 126, 139, .18); }
+html body form label { color: var(--u-dark); font-weight: 700; font-size: .9rem; }
+html body .form-group { margin-bottom: 16px; }
+html body :is(.field-hint, .form-help) { color: var(--u-muted); font-size: .82rem; }
+html body .field-error { color: #B42318; font-size: .82rem; font-weight: 600; }
+
+/* Alerts, badges, chips */
+html body .alert { padding: 14px 18px; border: 1px solid; border-left-width: 5px; border-radius: 12px; font-weight: 600; line-height: 1.5; }
+html body .alert--success { background: #E7F6F7; border-color: #087E8B; color: #05545C; }
+html body .alert--error { background: #FDECEC; border-color: #D64545; color: #8F1F1F; }
+html body :is(.alert--warning, .alert--info) { background: #FFF6E0; border-color: #D6A84B; color: #6B4E0D; }
+html body :is(.badge, .chip, .pill) { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+
+/* Login / Register */
+html body .auth-page { background: var(--u-paper); }
+html body .auth-card { padding: clamp(22px, 4vw, 38px); border-radius: 18px; }
+html body .auth-links a, html body .auth-note a { color: #087E8B; font-weight: 700; }
+html body .auth-links a:hover { color: var(--u-dark); }
+
+/* Member / admin shell: one navy sidebar with gold active item, white top bar */
+html body.is-app.is-app .app-sidebar,
+html body.is-app[class*="role-theme--r"] .app-sidebar { background: linear-gradient(180deg, #142B4A 0%, #0D1F38 100%) !important; color: #fff; }
+html body.is-app.is-app .app-sidebar :is(.app-nav__link, .app-nav__toggle, .app-brand__text, .app-nav__group > span) { color: rgba(255, 255, 255, .86) !important; border-radius: 10px; }
+html body.is-app.is-app .app-sidebar .app-nav__link:hover, html body.is-app.is-app .app-sidebar .app-nav__toggle:hover { background: rgba(255, 255, 255, .08) !important; color: #fff !important; }
+html body.is-app.is-app .app-sidebar .app-nav__link.is-active { background: rgba(214, 168, 75, .2) !important; color: #F4C96A !important; box-shadow: inset 3px 0 0 #D6A84B; }
+html body.is-app.is-app .app-topbar { background: #fff !important; border-bottom: 1px solid var(--u-border); box-shadow: 0 4px 18px rgba(20, 43, 74, .08); }
+html body.is-app.is-app .app-user__avatar { background: linear-gradient(135deg, #F4C96A, #D6A84B) !important; color: #142B4A !important; font-weight: 800; }
+html body.is-app .app-footer { color: var(--u-muted); }
+
+/* Social icons now sit in a slim strip directly under the header */
+.site-header .social-strip { background: #fff; border-bottom: 1px solid #e3e9f3; }
+.site-header .social-strip-inner { display: flex; justify-content: flex-end; align-items: center; padding-block: 5px; }
+.site-header .social-strip .social--top { display: flex; gap: 8px; }
+.site-header { display: flex; flex-direction: column; }
+.site-header .navbar { order: 1; }
+.site-header .social-strip { order: 2; }
+.site-header .topbar { order: 3; }
+.nav-links .nav-ico { display: none; width: 15px; height: 15px; }
+html body.is-home .nav-links .nav-ico { display: inline-block; }
+
+/* FAQ cards: identical size on every screen, heading underline always centred */
+html body:not(.is-app) main #faq .section-heading h2::after { left: 50% !important; right: auto !important; margin-inline: 0 !important; transform: translateX(-50%) !important; }
+html body:not(.is-app) main #faq .faq-wrap { display: flex; flex-direction: column; gap: 14px; }
+html body:not(.is-app) main #faq .faq-item { margin: 0 !important; border-left-width: 4px; }
+html body:not(.is-app) main #faq .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 72px; }
+@media (max-width: 640px) {
+    html body:not(.is-app) main #faq .faq-item summary { min-height: 88px; line-height: 1.4; }
+}
+
+/* Home: How to join / Upcoming events / Ways to get involved - tidy, consistent */
+html body:not(.is-app) main .section-heading h2::after { left: 50% !important; right: auto !important; margin-inline: 0 !important; transform: translateX(-50%) !important; }
+html body.is-home main #join .join-steps > li { overflow: hidden; }
+html body.is-home main #involved .involved-grid { align-items: stretch; }
+html body.is-home main #involved .involved-grid > .card { display: flex; height: 100%; }
+html body.is-home main #involved .involved-grid .card-body { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; gap: 8px; }
+html body.is-home main #involved .involved-grid .card-body p { margin: 0; }
+html body.is-home main #involved .involved-grid .text-link { margin-top: auto; padding-top: 10px; font-weight: 700; }
+html body.is-home main #events .cards { justify-content: center; }
+html body.is-home main #events .cards > .card:only-child { grid-column: 1 / -1; max-width: 640px; width: 100%; margin-inline: auto; }
+html body.is-home main #events .card-body { text-align: center; }
+html body.is-home main #involved .involved-grid .card-body .text-link { align-self: center !important; display: inline-flex !important; }
+html body.is-home main #events .card-body, html body.is-home main #events .card-body :is(h3, p) { text-align: center !important; }
+html body.is-home main #events .card-body { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 6px; }
+html body.is-home main #events .card-body :is(h3, p) { margin: 0 !important; max-width: 100%; }
