@@ -741,3 +741,17 @@
 .legal-contact-line svg { color: var(--muted); flex: 0 0 auto; }
 .legal-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 @media (max-width: 767px) { .legal-meta-panel { display: grid; gap: 8px; } .legal-document { padding: 23px 20px; } .legal-document p, .legal-document li { font-size: 13px; } }
+
+/* Home: ICT Center + FAQ */
+.home-ict-grid { display: grid; grid-template-columns: minmax(0, 388px) 1fr; gap: 40px; align-items: center; }
+.home-ict.no-ict-image .home-ict-grid { grid-template-columns: 1fr; }
+.home-ict.no-ict-image .home-ict-figure { display: none; }
+.home-ict-figure img { width: 100%; display: block; border-radius: 16px; aspect-ratio: 4 / 3; object-fit: cover; }
+.home-ict-appeal { margin: 20px 0; padding: 16px 18px; border-left: 4px solid #c9a227; background: rgba(201, 162, 39, .08); border-radius: 8px; }
+.home-ict-appeal p { margin: 6px 0 0; }
+.home-ict-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.home-faq-wrap { max-width: 820px; }
+.home-faq-item { border: 1px solid rgba(0, 0, 0, .12); border-radius: 12px; padding: 14px 18px; margin-top: 12px; background: #fff; }
+.home-faq-item summary { cursor: pointer; font-weight: 600; }
+.home-faq-item p { margin: 10px 0 0; }
+@media (max-width: 768px) { .home-ict-grid { grid-template-columns: 1fr; gap: 24px; } }

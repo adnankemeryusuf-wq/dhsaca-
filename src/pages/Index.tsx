@@ -84,6 +84,21 @@ const Home = () => {
         <div className="initiative-grid">{engagements.map((item, index) => { const Icon = item.icon; return <Reveal key={item.title} delay={index * .09} className="initiative-card"><div className="initiative-icon"><Icon size={23} /></div><span>{t("home.engagement_eyebrow")}</span><h3>{item.title}</h3><p>{item.body}</p><Link to={item.to} aria-label={item.action}><span>{item.action}</span><ArrowUpRight size={18} /></Link></Reveal>; })}</div>
       </div></section>
 
+      <section className="section home-ict" id="ict-center"><div className="container home-ict-grid">
+        <Reveal direction="left" className="home-ict-figure"><img src="/assets/images/home/ict-center.jpg" alt={t("home.ict_alt")} loading="lazy" onError={(e) => { e.currentTarget.closest("section")?.classList.add("no-ict-image"); }} /></Reveal>
+        <Reveal direction="right" className="home-ict-copy">
+          <span className="eyebrow">{t("home.ict_eyebrow")}</span>
+          <h2>{t("home.ict_title")}</h2>
+          <p>{t("home.ict_text")}</p>
+          <ul className="community-points">{[1, 2, 3].map((n) => <li key={n}>{t(`home.ict_point_${n}`)}</li>)}</ul>
+          <div className="home-ict-appeal"><strong>{t("home.ict_need")}</strong><p>{t("home.ict_appeal")}</p></div>
+          <div className="home-ict-actions">
+            <Link to="/donate?purpose=ict-center" className="button button-gold">{t("home.ict_cta")} <ArrowUpRight size={17} /></Link>
+            <Link to="/membership" className="button button-outline-dark">{t("home.cta_join")}</Link>
+          </div>
+        </Reveal>
+      </div></section>
+
       <section className="section section-gallery"><div className="container">
         <SectionHeading eyebrow={t("home.platform_eyebrow")} title={t("home.platform_title")} description={t("home.platform_text")}/>
         <div className="platform-feature-grid">{features.map((item, index) => { const Icon = item.icon; return <Reveal key={item.title} delay={index * .07} className="initiative-card platform-feature-card"><div className="initiative-icon"><Icon size={23}/></div><h3>{item.title}</h3><p>{item.body}</p></Reveal>; })}</div>
@@ -102,6 +117,11 @@ const Home = () => {
       <section className="section section-story"><div className="container story-grid">
         <Reveal className="story-image-wrap" direction="left"><div className="story-image"><img src="/dhsaca-gallery/com2.jpg" alt="Books and learning materials for students" /></div></Reveal>
         <Reveal className="story-copy" direction="right"><span className="eyebrow">{t("home.watch_intro")}</span><h2>{t("home.video_title")}</h2><p>{t("home.video_text")}</p><a className="text-link" href="https://www.facebook.com/61584643130862/videos/2023320154900352/" target="_blank" rel="noreferrer">{t("home.watch_video_aria")} <PlayCircle size={17}/></a></Reveal>
+      </div></section>
+
+      <section className="section home-faq" id="faq"><div className="container home-faq-wrap">
+        <SectionHeading eyebrow="DHSACA" title={t("home.faq_title")} />
+        {[1, 2, 3, 4, 5].map((n) => <details key={n} className="home-faq-item"><summary>{t(`home.faq_${n}_q`)}</summary><p>{t(`home.faq_${n}_a`)}</p>{n === 5 && <p><Link to="/contact" className="button button-outline-dark">{t("nav.contact")}</Link></p>}</details>)}
       </div></section>
 
       <section className="closing-cta"><div className="container closing-cta-inner"><Reveal><span className="eyebrow">{t("home.final_eyebrow")}</span><h2>{t("home.final_title")}</h2><p>{t("home.final_text")}</p></Reveal><Reveal delay={.12} className="closing-actions"><Link to="/membership" className="button button-gold">{t("home.join_dhsaca")} <ArrowUpRight size={17}/></Link><Link to="/donate" className="button button-outline-light">{t("home.support_association")} <HeartHandshake size={17}/></Link></Reveal></div></section>
